@@ -1,4 +1,4 @@
-import { legalConfig } from "@/config/site";
+import { isPrelaunch, legalConfig, siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 
 export type LegalSlug = "privacy" | "terms" | "cookies" | "subscription-policy";
@@ -28,17 +28,22 @@ export function legalDocument(slug: LegalSlug, locale: Locale): LegalDocument {
     code: legalConfig.companyCode || ph,
     vat: legalConfig.vatCode || ph,
     address: legalConfig.address || ph,
-    email: legalConfig.email || ph,
-    dpo: legalConfig.dpoEmail || legalConfig.email || ph,
+    email: legalConfig.email || siteConfig.supportEmail || ph,
+    dpo: legalConfig.dpoEmail || legalConfig.email || siteConfig.supportEmail || ph,
+    phone: legalConfig.phone,
+    owner: legalConfig.ownerName,
+    prelaunch: isPrelaunch(),
   };
   const docs = locale === "lt" ? lt(c) : en(c);
   return docs[slug];
 }
 
-type C = { name: string; code: string; vat: string; address: string; email: string; dpo: string };
+type C = { name: string; code: string; vat: string; address: string; email: string; dpo: string; phone: string; owner: string; prelaunch: boolean };
 
 function lt(c: C): Record<LegalSlug, LegalDocument> {
-  const controller = `${c.name}, juridinio asmens kodas ${c.code}, PVM mokėtojo kodas ${c.vat}, buveinės adresas ${c.address}, el. paštas ${c.email}`;
+  const controller = c.prelaunch
+    ? `LocalPulse projekto vykdytojas${c.owner ? ` ${c.owner}` : ""} (fizinis asmuo; projektas yra bandomajame etape, verslas dar neįregistruotas), el. paštas ${c.email}${c.phone ? `, tel. ${c.phone}` : ""}`
+    : `${c.name}, juridinio asmens kodas ${c.code}, PVM mokėtojo kodas ${c.vat}, buveinės adresas ${c.address}, el. paštas ${c.email}`;
   return {
     privacy: {
       title: "Privatumo politika",
@@ -159,7 +164,9 @@ function lt(c: C): Record<LegalSlug, LegalDocument> {
 }
 
 function en(c: C): Record<LegalSlug, LegalDocument> {
-  const controller = `${c.name}, company code ${c.code}, VAT code ${c.vat}, registered address ${c.address}, email ${c.email}`;
+  const controller = c.prelaunch
+    ? `the LocalPulse project operator${c.owner ? ` ${c.owner}` : ""} (a natural person; the project is in a pre-launch testing phase and no business is registered yet), email ${c.email}${c.phone ? `, phone ${c.phone}` : ""}`
+    : `${c.name}, company code ${c.code}, VAT code ${c.vat}, registered address ${c.address}, email ${c.email}`;
   return {
     privacy: {
       title: "Privacy policy",

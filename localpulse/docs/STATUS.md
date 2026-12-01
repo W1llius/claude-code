@@ -49,3 +49,12 @@ The code is complete for the MVP scope described below. "Verified" means it was 
 - **Validation messages:** an empty required field shows "too short" rather than "required".
 - **End-to-end tests:** there is no automated browser test suite against a real Supabase/Stripe stack. Use the manual checklist.
 - **Legal templates** must be reviewed by a lawyer. Company details are intentionally left blank and render as visible placeholders.
+
+## Pre-launch mode
+Pre-launch mode is on automatically while `NEXT_PUBLIC_LEGAL_COMPANY_NAME`, `_COMPANY_CODE`, `_ADDRESS` and `_EMAIL` are not all set. While it is on:
+- A mint banner on the public site and dashboard says the service is in testing and paid plans are not active yet.
+- The legal pages name the controller as a natural person running the project, with the support email and phone, instead of showing placeholders. You can add your name with `NEXT_PUBLIC_LEGAL_OWNER_NAME`.
+- The footer says business details will be published before payments are enabled.
+- Live Stripe payments stay blocked. Test mode still works.
+
+Pre-launch mode switches off by itself once all four legal variables are filled in.

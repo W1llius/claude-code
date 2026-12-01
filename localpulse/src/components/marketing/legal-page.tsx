@@ -1,5 +1,5 @@
 import { legalDocument, type LegalSlug } from "@/content/legal";
-import { legalConfig } from "@/config/site";
+import { isPrelaunch, legalConfig } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
 import { Alert } from "@/components/ui/alert";
@@ -27,10 +27,12 @@ export function LegalPage({ slug, locale }: { slug: LegalSlug; locale: Locale })
     <div className="container-page py-16">
       <article className="prose-legal mx-auto max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight">{doc.title}</h1>
-        <p className="mt-3 text-sm text-muted">
-          {d.legal.lastUpdated}: {legalConfig.lastUpdated ? formatDate(legalConfig.lastUpdated, locale) : token}
-        </p>
-        <Alert tone="warn" className="mt-6">{d.legal.templateNotice}</Alert>
+        {(legalConfig.lastUpdated || !isPrelaunch()) && (
+          <p className="mt-3 text-sm text-muted">
+            {d.legal.lastUpdated}: {legalConfig.lastUpdated ? formatDate(legalConfig.lastUpdated, locale) : token}
+          </p>
+        )}
+        <Alert tone="warn" className="mt-6">{isPrelaunch() ? d.prelaunch.legalNotice : d.legal.templateNotice}</Alert>
         {doc.sections.map((s) => (
           <section key={s.heading}>
             <h2>{s.heading}</h2>

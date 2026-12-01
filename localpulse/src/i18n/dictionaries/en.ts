@@ -808,6 +808,13 @@ const en: Dictionary = {
     audits: { statuses: { new: "New", in_progress: "In progress", completed: "Completed", rejected: "Rejected" } },
     logs: { action: "Action", actor: "Actor", entity: "Entity", details: "Details" },
   },
+  prelaunch: {
+    banner: "Pre-launch: LocalPulse is getting ready to launch. You can try the platform for free — paid plans will be enabled later.",
+    legalNotice:
+      "LocalPulse is currently in a pre-launch testing phase. No paid services are provided, and business details will be published before payments are enabled. This document is a template that will be reviewed by a lawyer before commercial launch.",
+    footer: "Pre-launch phase. Business details will be published before paid services are enabled.",
+    pricingNote: "During pre-launch, paid plans are not active yet — sign up to use the platform for free with a limited number of AI drafts.",
+  },
   legal: {
     lastUpdated: "Last updated",
     templateNotice:

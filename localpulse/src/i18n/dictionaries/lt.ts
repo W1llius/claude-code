@@ -806,6 +806,13 @@ const lt = {
     audits: { statuses: { new: "Nauja", in_progress: "Vykdoma", completed: "Atlikta", rejected: "Atmesta" } },
     logs: { action: "Veiksmas", actor: "Vykdytojas", entity: "Objektas", details: "Detalės" },
   },
+  prelaunch: {
+    banner: "Bandomasis laikotarpis: LocalPulse ruošiasi paleidimui. Platformą galite išbandyti nemokamai – mokami planai bus įjungti vėliau.",
+    legalNotice:
+      "LocalPulse šiuo metu yra bandomajame (prieš paleidimą) etape. Mokamos paslaugos neteikiamos, o verslo rekvizitai bus paskelbti prieš įjungiant mokėjimus. Šis dokumentas yra šablonas, kurį prieš komercinį paleidimą peržiūrės teisininkas.",
+    footer: "Bandomasis laikotarpis. Verslo rekvizitai bus paskelbti prieš įjungiant mokamas paslaugas.",
+    pricingNote: "Bandomuoju laikotarpiu mokami planai dar neaktyvūs – užsiregistravę platformą galite naudoti nemokamai su ribotu AI juodraščių skaičiumi.",
+  },
   legal: {
     lastUpdated: "Paskutinį kartą atnaujinta",
     templateNotice:

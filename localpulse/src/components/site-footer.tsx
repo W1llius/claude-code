@@ -68,7 +68,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
               ? [legalConfig.companyCode && `${locale === "lt" ? "Įm. k." : "Reg. no."} ${legalConfig.companyCode}`, legalConfig.vatCode && `PVM ${legalConfig.vatCode}`, legalConfig.address]
                   .filter(Boolean)
                   .join(" · ")
-              : dict.footer.legalPending}
+              : dict.prelaunch.footer}
           </p>
         </div>
       </div>

@@ -8,6 +8,7 @@ import { resolveLocale } from "@/lib/page-locale";
 import { requireBusiness } from "@/lib/auth";
 import { localePath } from "@/i18n/config";
 import { switchBusiness } from "@/actions/business";
+import { PrelaunchBanner } from "@/components/prelaunch-banner";
 
 export const dynamic = "force-dynamic";
 
@@ -64,6 +65,7 @@ export default async function DashboardLayout({ children, params }: { children: 
         </div>
       </aside>
       <div className="min-w-0">
+        <PrelaunchBanner text={d.prelaunch.banner} />
         <div className="flex items-center justify-end gap-4 border-b border-line bg-white px-5 py-2 lg:hidden">
           <LangSwitcher label={d.nav.language} />
           <form action="/auth/signout" method="post">

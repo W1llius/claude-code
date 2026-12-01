@@ -13,6 +13,8 @@ export const siteConfig = {
  */
 export const legalConfig = {
   companyName: process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME || "",
+  /** Optional: the natural person operating the project during pre-launch. */
+  ownerName: process.env.NEXT_PUBLIC_LEGAL_OWNER_NAME || "",
   companyCode: process.env.NEXT_PUBLIC_LEGAL_COMPANY_CODE || "",
   vatCode: process.env.NEXT_PUBLIC_LEGAL_VAT_CODE || "",
   address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "",
@@ -21,6 +23,15 @@ export const legalConfig = {
   dpoEmail: process.env.NEXT_PUBLIC_LEGAL_DPO_EMAIL || "",
   lastUpdated: process.env.NEXT_PUBLIC_LEGAL_LAST_UPDATED || "",
 };
+
+/**
+ * Pre-launch mode: active until the legal entity details are complete.
+ * The site works (accounts, test payments) but makes no company claims and
+ * live payments stay blocked.
+ */
+export function isPrelaunch(): boolean {
+  return !legalDetailsComplete();
+}
 
 export function legalDetailsComplete(): boolean {
   return Boolean(legalConfig.companyName && legalConfig.companyCode && legalConfig.address && legalConfig.email);
