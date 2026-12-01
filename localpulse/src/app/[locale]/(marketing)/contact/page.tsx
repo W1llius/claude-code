@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { PageHero, Section } from "@/components/marketing/section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
@@ -28,6 +28,12 @@ export default async function ContactPage({ params }: LocaleParams) {
                 <Mail className="size-4" aria-hidden />
                 <span className="sr-only">{d.contact.emailLabel}: </span>
                 <a href={`mailto:${email}`} className="underline underline-offset-2">{email}</a>
+              </p>
+            )}
+            {legalConfig.phone && (
+              <p className="flex items-center gap-3">
+                <Phone className="size-4" aria-hidden />
+                <a href={`tel:${legalConfig.phone.replace(/\s/g, "")}`} className="underline underline-offset-2">{legalConfig.phone}</a>
               </p>
             )}
             {legalConfig.companyName && <p className="text-muted">{legalConfig.companyName}{legalConfig.address ? `, ${legalConfig.address}` : ""}</p>}
