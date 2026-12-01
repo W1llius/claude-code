@@ -92,6 +92,34 @@ create table public.businesses (
 create trigger businesses_updated_at before update on public.businesses
   for each row execute function public.set_updated_at();
 
+-- Billing identifiers can only be set by the server (service role).
+create or replace function public.guard_business_billing()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.stripe_customer_id is distinct from old.stripe_customer_id
+     and coalesce(auth.role(), '') <> 'service_role'
+     and current_user not in ('postgres', 'supabase_admin') then
+    raise exception 'stripe_customer_id is managed by the server';
+  end if;
+  return new;
+end;
+$$;
+create trigger businesses_guard_billing before update on public.businesses
+  for each row execute function public.guard_business_billing();
+
+create or replace function public.guard_business_insert()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.stripe_customer_id is not null and coalesce(auth.role(), '') <> 'service_role'
+     and current_user not in ('postgres', 'supabase_admin') then
+    raise exception 'stripe_customer_id is managed by the server';
+  end if;
+  return new;
+end;
+$$;
+create trigger businesses_guard_insert before insert on public.businesses
+  for each row execute function public.guard_business_insert();
+
 create table public.business_members (
   business_id uuid not null references public.businesses (id) on delete cascade,
   user_id uuid not null references public.profiles (id) on delete cascade,

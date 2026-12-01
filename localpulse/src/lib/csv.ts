@@ -98,3 +98,11 @@ export function parseReviewCsv(text: string, now = new Date()): CsvParseResult {
   });
   return { rows, errors };
 }
+
+/** Stable identifier for a CSV row without an id, so re-imports are idempotent. */
+export function csvFingerprint(r: ParsedReviewRow): string {
+  const s = `${r.reviewDate}|${r.rating}|${r.authorName ?? ""}|${r.content ?? ""}`;
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return `csv-${r.reviewDate}-${h.toString(36)}`;
+}

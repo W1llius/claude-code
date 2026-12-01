@@ -9,7 +9,7 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : null));
 
-export const emailSchema = z.string().trim().toLowerCase().max(200).pipe(z.email());
+export const emailSchema = z.string().trim().toLowerCase().max(200).pipe(z.email({ message: "invalid_email" }));
 const optionalEmail = z
   .string()
   .trim()
@@ -44,8 +44,13 @@ const optionalUrl = z
 const GOOGLE_HOSTS = ["google.com", "google.lt", "g.page", "goo.gl", "maps.app.goo.gl", "g.co", "business.google.com", "search.google.com"];
 export function isGoogleUrl(value: string): boolean {
   try {
-    const host = new URL(value).hostname.toLowerCase();
-    return GOOGLE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) || /(^|\.)google\.[a-z.]+$/.test(host);
+    const u = new URL(value);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+    const host = u.hostname.toLowerCase();
+    return (
+      GOOGLE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) ||
+      /(^|\.)google\.(com|lt|lv|ee|pl|de|fr|es|it|nl|ie|co\.uk|com\.[a-z]{2})$/.test(host)
+    );
   } catch {
     return false;
   }
@@ -243,3 +248,11 @@ export function formToObject(formData: FormData): Record<string, string> {
   });
   return obj;
 }
+
+export const aiFreeformSchema = z.object({
+  rating: z.coerce.number().int().min(1).max(5),
+  reviewText: trimmed(5000).min(1),
+  tone: z.enum(TONES),
+  language: z.enum(LANGUAGES),
+  instructions: optionalText(500),
+});

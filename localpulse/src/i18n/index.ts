@@ -19,3 +19,8 @@ export function errorMessage(dict: Dictionary, code: string | undefined): string
   const messages = dict.messages as Record<string, string>;
   return errors[code] ?? messages[code] ?? dict.errors.invalid;
 }
+
+/** Error + success messages passed to client forms. */
+export function formMsgs(dict: Dictionary): Record<string, string> {
+  return { ...dict.errors, ...dict.messages };
+}

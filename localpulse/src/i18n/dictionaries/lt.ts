@@ -427,6 +427,23 @@ const lt = {
     },
   },
   dash: {
+    activity: {
+      "business.created": "Sukurtas verslo profilis",
+      "business.updated": "Atnaujinti verslo duomenys",
+      "review.created": "Pridėtas atsiliepimas",
+      "reviews.imported": "Importuoti atsiliepimai",
+      "review.deleted": "Ištrintas atsiliepimas",
+      "response.saved": "Išsaugotas atsakymo juodraštis",
+      "response.ai_generated": "Sugeneruotas AI juodraštis",
+      "response.approved": "Patvirtintas atsakymas",
+      "response.published": "Atsakymas pažymėtas kaip paskelbtas",
+      "qr.saved": "Išsaugotas QR dizainas",
+      "report.created": "Sukurta ataskaita",
+      "competitor.added": "Pridėtas konkurento įrašas",
+      "ticket.created": "Sukurta pagalbos užklausa",
+      "subscription.synced": "Atnaujinta prenumerata",
+      "google.connected": "Prijungta Google paskyra",
+    } as Record<string, string>,
     nav: {
       overview: "Apžvalga",
       reviews: "Atsiliepimai",
@@ -660,6 +677,7 @@ const lt = {
       deleteBusinessText: "Bus negrįžtamai ištrinti visi šio verslo duomenys: atsiliepimai, atsakymai, QR kodai ir ataskaitos. Aktyvią prenumeratą pirmiausia atšaukite.",
       confirmWord: "IŠTRINTI",
       confirmLabel: "Įrašykite IŠTRINTI patvirtinimui",
+      googleLocation: "Google lokacijos identifikatorius (accounts/…/locations/…)",
       addBusiness: "Pridėti kitą verslą",
     },
     subscription: {

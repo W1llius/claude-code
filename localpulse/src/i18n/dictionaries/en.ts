@@ -429,6 +429,23 @@ const en: Dictionary = {
     },
   },
   dash: {
+    activity: {
+      "business.created": "Business profile created",
+      "business.updated": "Business details updated",
+      "review.created": "Review added",
+      "reviews.imported": "Reviews imported",
+      "review.deleted": "Review deleted",
+      "response.saved": "Reply draft saved",
+      "response.ai_generated": "AI draft generated",
+      "response.approved": "Reply approved",
+      "response.published": "Reply marked as published",
+      "qr.saved": "QR design saved",
+      "report.created": "Report created",
+      "competitor.added": "Competitor record added",
+      "ticket.created": "Support ticket created",
+      "subscription.synced": "Subscription updated",
+      "google.connected": "Google account connected",
+    },
     nav: {
       overview: "Overview",
       reviews: "Reviews",
@@ -662,6 +679,7 @@ const en: Dictionary = {
       deleteBusinessText: "All data of this business — reviews, replies, QR codes and reports — will be permanently deleted. Cancel any active subscription first.",
       confirmWord: "DELETE",
       confirmLabel: "Type DELETE to confirm",
+      googleLocation: "Google location resource (accounts/…/locations/…)",
       addBusiness: "Add another business",
     },
     subscription: {

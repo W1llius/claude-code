@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #111c17;
+  --color-mint: #a4f5bc;
+  --color-surface: #f4f7f5;
+  --color-muted: #64748b;
+  --color-line: #e2e8e4;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white text-forest;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-lg font-semibold;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply text-[15px] leading-7 text-forest/85;
+  }
+  .prose-legal ul {
+    @apply my-3 list-disc space-y-1 pl-5;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 18cm;
+  }
+}
